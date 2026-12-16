@@ -1,0 +1,6 @@
+{
+  "name": "AutoMind",
+  "description": "Local pure-JavaScript self-organizing Automata, 5D Swarm intelligence, HAL & Semantic Spacetime knowledge engine",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">AutoMind</string>
+    <string name="nav_observatory">Observatory</string>
+    <string name="nav_ingest">Ingest</string>
+    <string name="nav_automata">Automata</string>
+    <string name="nav_ontology">Ontology</string>
+    <string name="nav_memory">Memory</string>
+    <string name="action_pick_file">Pick File or Archive</string>
+    <string name="action_pick_image">Pick Image</string>
+    <string name="action_ingest_text">Ingest &amp; Run 14-Stage Cycle</string>
+    <string name="action_step_swarm">Step Swarm</string>
+    <string name="action_revisit">Revisit Unresolved</string>
+    <string name="action_run_validation">Run Learning Validation</string>
+    <string name="action_export_kb">Export Knowledge Base</string>
+    <string name="action_import_kb">Import Knowledge Base</string>
+    <string name="action_search">Search Semantic Space</string>
+    <string name="nav_cloud_ai">AI &amp; Cloud</string>
+</resources>

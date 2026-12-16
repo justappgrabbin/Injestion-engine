@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "KbSnapshot": {
+      "title": "KbSnapshot",
+      "description": "Cloud-synced Pure-JS AutoMind Knowledge Base snapshot with summary telemetry and native structured state map.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "User-facing snapshot label (1-120 chars)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Human-readable summary of rules, formations, and cycle state (max 1000 chars)."
+        },
+        "cycleCount": {
+          "type": "integer",
+          "description": "Total 14-stage cycles completed."
+        },
+        "revisionCount": {
+          "type": "integer",
+          "description": "Developmental lineage revision counter."
+        },
+        "rulesCount": {
+          "type": "integer",
+          "description": "Total active rules in the Knowledge Base."
+        },
+        "automataCount": {
+          "type": "integer",
+          "description": "Total executable Automata units."
+        },
+        "formationsCount": {
+          "type": "integer",
+          "description": "Total emerged 5D swarm formations."
+        },
+        "snapshotData": {
+          "type": "object",
+          "description": "Native Firestore Map representation of the Pure-JS Knowledge Base export."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every write."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "summary",
+        "cycleCount",
+        "revisionCount",
+        "rulesCount",
+        "automataCount",
+        "formationsCount",
+        "snapshotData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RulesetEntry": {
+      "title": "RulesetEntry",
+      "description": "A synced ruleset or knowledge artifact entry that can be re-ingested into the Pure-JS AutoMind engine.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Ruleset title (1-120 chars)."
+        },
+        "ruleText": {
+          "type": "string",
+          "description": "Ruleset specification or source text (1-20000 chars)."
+        },
+        "modality": {
+          "type": "string",
+          "description": "Source modality (ruleset, code, text, ai_draft)."
+        },
+        "epistemicStatus": {
+          "type": "string",
+          "enum": ["explicit", "empirical", "inferred", "hypothesis"],
+          "description": "Epistemic classification matching Pure-JS ruleset_engine.js."
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Confidence score in [0.0, 1.0]."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 short topic tags."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every write."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "ruleText",
+        "modality",
+        "epistemicStatus",
+        "confidence",
+        "tags",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/kb_snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/KbSnapshot" },
+      "description": "User-scoped AutoMind Knowledge Base snapshots."
+    },
+    "/users/{userId}/rulesets/{rulesetId}": {
+      "schema": { "$ref": "#/entities/RulesetEntry" },
+      "description": "User-scoped reusable rulesets and AI/manual rule drafts."
+    }
+  }
+}

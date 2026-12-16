@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AutoMind Pure JS Engine</title>
+</head>
+<body>
+  <script src="hal_vector.js"></script>
+  <script src="spacetime.js"></script>
+  <script src="ruleset_engine.js"></script>
+  <script src="ontology_5d.js"></script>
+  <script src="automata.js"></script>
+  <script src="swarm.js"></script>
+  <script src="reflection.js"></script>
+  <script src="ingestion.js"></script>
+  <script src="behavior_discovery.js"></script>
+  <script src="pipeline.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const engine = new globalThis.AutoMindEngine();
+
+      function safeExec(fn) {
+        try {
+          return JSON.stringify({ ok: true, data: fn() });
+        } catch (err) {
+          return JSON.stringify({ ok: false, error: err && err.message ? err.message : String(err) });
+        }
+      }
+
+      globalThis.AutoMindBridge = {
+        getDashboardSnapshot: function () {
+          return safeExec(function () {
+            return engine.getDashboardSnapshot();
+          });
+        },
+        ingestPayload: function (payloadJson) {
+          return safeExec(function () {
+            const payload = JSON.parse(payloadJson);
+            const result = engine.ingestAndDevelop(payload);
+            return { result: result, snapshot: engine.getDashboardSnapshot() };
+          });
+        },
+        ingestBatch: function (batchJson) {
+          return safeExec(function () {
+            const items = JSON.parse(batchJson);
+            const results = [];
+            for (let i = 0; i < items.length; i++) {
+              results.push(engine.ingestAndDevelop(items[i]));
+            }
+            return { results: results, snapshot: engine.getDashboardSnapshot() };
+          });
+        },
+        stepSwarm: function (iterations) {
+          return safeExec(function () {
+            const stepResult = engine.stepSwarm(iterations || 6);
+            return { stepResult: stepResult, snapshot: engine.getDashboardSnapshot() };
+          });
+        },
+        revisitUnresolved: function () {
+          return safeExec(function () {
+            const revisit = engine.revisitUnresolved();
+            return { revisit: revisit, snapshot: engine.getDashboardSnapshot() };
+          });
+        },
+        queryUnified: function (queryText) {
+          return safeExec(function () {
+            return engine.queryUnified(queryText);
+          });
+        },
+        traverseSpacetime: function (nodeId, hops) {
+          return safeExec(function () {
+            return engine.spacetimeGraph.traverse([nodeId], hops || 2);
+          });
+        },
+        runValidationExperiment: function () {
+          return safeExec(function () {
+            return globalThis.AutoMindEngine.runValidationExperiment();
+          });
+        },
+        exportKnowledgeBase: function () {
+          return safeExec(function () {
+            return engine.exportState();
+          });
+        },
+        importKnowledgeBase: function (stateJson) {
+          return safeExec(function () {
+            const parsed = JSON.parse(stateJson);
+            const snapshot = engine.importState(parsed);
+            return { snapshot: snapshot };
+          });
+        },
+        resetKnowledgeBase: function () {
+          return safeExec(function () {
+            const fresh = new globalThis.AutoMindEngine();
+            const exported = fresh.exportState();
+            const snapshot = engine.importState(exported);
+            return { snapshot: snapshot };
+          });
+        },
+        updateSettings: function (settingsJson) {
+          return safeExec(function () {
+            const parsed = JSON.parse(settingsJson);
+            const settings = engine.updateSettings(parsed);
+            return { settings: settings, snapshot: engine.getDashboardSnapshot() };
+          });
+        }
+      };
+
+      if (globalThis.AndroidEngineHost && typeof globalThis.AndroidEngineHost.onReady === 'function') {
+        globalThis.AndroidEngineHost.onReady();
+      }
+    })();
+  </script>
+</body>
+</html>
